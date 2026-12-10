@@ -43,3 +43,17 @@ def test_align_series_keeps_only_common_dates():
     aligned_a, aligned_b = align_series(a, b)
     assert [row["date"] for row in aligned_a] == ["2026-09-02", "2026-09-03"]
     assert len(aligned_a) == len(aligned_b)
+
+
+def test_align_series_without_common_dates_returns_empty_lists():
+    a = [{"date": "2026-09-01", "close": 1.0}]
+    b = [{"date": "2026-09-02", "close": 2.0}]
+    aligned_a, aligned_b = align_series(a, b)
+    assert aligned_a == []
+    assert aligned_b == []
+
+
+def test_period_return_with_zero_first_close_raises():
+    prices = [{"date": "2026-09-01", "close": 0.0}, {"date": "2026-09-02", "close": 5.0}]
+    with pytest.raises(ZeroDivisionError):
+        calculate_period_return(prices)
