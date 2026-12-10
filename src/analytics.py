@@ -40,3 +40,9 @@ def calculate_base_100(prices):
 
 def calculate_relative_performance(instrument_return, benchmark_return):
     return instrument_return - benchmark_return
+
+
+def calculate_average_close(prices):
+    if not prices:
+        raise ValueError("prices must not be empty")
+    return sum(row["close"] for row in prices) / len(prices)
