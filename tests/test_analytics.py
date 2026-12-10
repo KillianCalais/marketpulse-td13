@@ -57,3 +57,7 @@ def test_period_return_with_zero_first_close_raises():
     prices = [{"date": "2026-09-01", "close": 0.0}, {"date": "2026-09-02", "close": 5.0}]
     with pytest.raises(ZeroDivisionError):
         calculate_period_return(prices)
+
+
+def test_base_100_empty_returns_empty_list():
+    assert calculate_base_100([]) == []

@@ -23,6 +23,8 @@ def calculate_period_return(prices):
 
 
 def calculate_base_100(prices):
+    if not prices:
+        return []
     first_close = prices[0]["close"]
     result = []
 
