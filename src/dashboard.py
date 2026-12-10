@@ -1,8 +1,7 @@
-from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
-
 
 # The dashboard only presents the shared snapshot:
 # no provider call and no analytical formula here.

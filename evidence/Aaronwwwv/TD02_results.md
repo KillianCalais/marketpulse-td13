@@ -22,6 +22,7 @@
 
 ```python
 import sys
+
 sys.path.insert(0, "src")
 from main import load_instruments
 
@@ -57,6 +58,7 @@ S&P 500
 
 ```python
 import sys
+
 sys.path.insert(0, "src")
 from main import load_prices
 
@@ -88,6 +90,7 @@ print(float(prices[0]["close"]))
 
 ```python
 import sys
+
 sys.path.insert(0, "src")
 from main import load_instruments, load_prices, filter_prices
 

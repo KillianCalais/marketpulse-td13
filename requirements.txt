@@ -5,3 +5,4 @@ dash
 plotly
 
 pytest
+ruff
