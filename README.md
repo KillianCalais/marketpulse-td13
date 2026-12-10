@@ -520,3 +520,10 @@ Last close   : 6742.00
 
 - `FileNotFoundError`: make sure you run the command from the repository root.
 - `python: command not found`: try `python3 src/main.py`.
+
+## Continuous integration
+
+Every pull request runs two jobs: `lint` (ruff check + ruff format --check), then `test` (pytest).
+Every merge into `main` runs the same CI again, then `scripts/next_version.sh` computes the next SemVer
+version from the Conventional Commits (`feat:` → MINOR, `fix:` → PATCH, `feat!:` → MAJOR, others → no tag)
+and an annotated tag is pushed.
